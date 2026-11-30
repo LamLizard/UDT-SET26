@@ -42,7 +42,7 @@ Bản `~/nginx-lab` còn sót từ buổi 23/11 được backup trước khi d�
 | A5 — 6 lần round-robin, 6 mã sau khi tắt BE-2, `/app/dashboard` và bỏ `try_files` | `05-lab-05-hai-xuong-spa/README.md` |
 | A6 — bảng 413 / 502 / 504 (mã, câu log, app sống?, directive) | `06-lab-06-ba-con-quai/README.md` + `nhom.md` |
 | A7 — `nginx -t` nguyên văn, phản ứng reload, `sau=`, vì sao vẫn phục vụ | `07-lab-07-reload/README.md` + 2 ảnh `evidence/` |
-| Phiếu kiểm chứng (đủ 7 mục, có "Không kiểm chứng được") | `00-phieu-kiem-chung.md` — khung + ví dụ; **nội dung là phần bạn phải tự điền** |
+| Phiếu kiểm chứng (đủ 7 mục, có "Không kiểm chứng được") | `00-phieu-kiem-chung.md` — đã điền cho thay đổi ở bài 4, bằng chứng trỏ về `04-lab-04-cua-hau/output.txt` |
 | C1–C4 — 4 bài về nhà | `08-bai-ve-nha/01-https-tu-ky`, `02-cache-anh`, `03-chan-theo-ip`, `04-cau-hoi-hoc` |
 | Bản config đầy đủ để người chấm chạy lại | `09-config-tong-hop/nginx.conf` + `nginx-T.txt` (`./nginx.sh show`) |
 | Dọn dẹp cuối buổi | đã chạy — xem mục dưới |
@@ -56,7 +56,7 @@ Bản `~/nginx-lab` còn sót từ buổi 23/11 được backup trước khi d�
 - [x] A5 — Hai xưởng + SPA — `05-lab-05-hai-xuong-spa/`
 - [x] A6 — Ba con quái — `06-lab-06-ba-con-quai/` (kèm `nhom.md`)
 - [x] A7 — Lá bùa reload — `07-lab-07-reload/`
-- [ ] B — Phiếu kiểm chứng — `00-phieu-kiem-chung.md` (có khung + ví dụ, **phần nội dung học viên tự điền**)
+- [x] B — Phiếu kiểm chứng — `00-phieu-kiem-chung.md` (thay đổi: thêm `/` vào `proxy_pass` của `location /api/`)
 - [x] C1 — Bài về nhà 1: HTTPS tự ký — `08-bai-ve-nha/01-https-tu-ky/`
 - [x] C2 — Bài về nhà 2: Cache ảnh — `08-bai-ve-nha/02-cache-anh/`
 - [x] C3 — Bài về nhà 3: Chặn theo IP — `08-bai-ve-nha/03-chan-theo-ip/`
