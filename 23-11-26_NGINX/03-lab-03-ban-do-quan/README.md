@@ -32,3 +32,5 @@ Thứ tự thật của nginx: `=` → tiền tố dài nhất (nếu có `^~` t
 
 - `evidence/lab03-01-bang-du-doan.png` — bảng dự đoán đã điền + kết quả thật
 - `evidence/lab03-02-ket-qua-curl.png` — vòng lặp `curl` trên 6 đường dẫn
+
+> Ghi chú: ảnh trong `evidence/` là ảnh chụp màn hình terminal ở **lần chạy lại** cùng cấu hình (thời điểm khác `output.txt`), nên mốc thời gian trong ảnh khác mốc trong transcript; nội dung/kết quả giống nhau.

@@ -1,5 +1,8 @@
 # Bài 7 — Lá bùa reload (`nginx -t`)
 
+
+`config/nginx.conf` ở thư mục này là **bản đầy đủ** của file dùng trong bài (giống hệt `09-config-tong-hop/nginx.conf` lúc chạy — đã so khớp từng byte trên máy chủ).
+
 ## 1. `./nginx.sh test` in gì (nguyên văn)
 
 ```
@@ -36,3 +39,5 @@ Hệ quả thực tế: file conf sai + reload = "không có chuyện gì xảy 
 
 - `evidence/lab07-01-nginx-t.png` — dòng rác trong conf + `./nginx.sh test` báo lỗi
 - `evidence/lab07-02-reload.png` — `reload` bị từ chối và `sau=200`
+
+> Ghi chú: ảnh trong `evidence/` là ảnh chụp màn hình terminal ở **lần chạy lại** cùng cấu hình (thời điểm khác `output.txt`), nên mốc thời gian trong ảnh khác mốc trong transcript; nội dung/kết quả giống nhau.

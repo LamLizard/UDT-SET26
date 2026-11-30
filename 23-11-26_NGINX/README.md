@@ -3,9 +3,49 @@
 ## Thông tin
 
 - Học viên: Dương Vĩ Lâm
-- Ngày nộp: 30/11/2026
-- Môi trường: **Ubuntu 24.04 LTS** (VM riêng `class-10`, IP `10.83.90.20`), **nginx/1.24.0 (Ubuntu)**, OpenSSL 3.0.13, curl 8.5.0, Python 3.12.3
+- Ngày nộp: 28/11/2026
+- Môi trường: **Ubuntu 24.04 LTS** (VM riêng `class-10`, IP `10.83.90.20`), **nginx/1.24.0 (Ubuntu)**
 - Lab chạy trong `~/nginx-lab` (thực tế `/root/nginx-lab`) bằng tài khoản **root**: không sửa `/etc/nginx`, không đụng nginx hệ thống (nginx hệ thống vẫn chạy ở cổng 80, lab chỉ dùng 8080 + 8443)
+
+## Chuẩn bị (đã chạy trên VM)
+
+```
+$ command -v nginx && nginx -v
+/usr/sbin/nginx
+nginx version: nginx/1.24.0 (Ubuntu)
+
+$ . /etc/os-release; echo "$PRETTY_NAME"
+Ubuntu 24.04 LTS
+
+$ ls ~/nginx-lab-src
+backends.py  setup.sh          # hai tệp ở phụ lục A của tài liệu lab
+
+$ bash setup.sh
+Lab đã dựng tại: /root/nginx-lab
+Bước tiếp theo:
+  cd /root/nginx-lab
+  ./nginx.sh test     # kiểm tra cú pháp
+  ./nginx.sh start    # mở cổng 8080
+  curl http://127.0.0.1:8080/
+```
+
+Bản `~/nginx-lab` còn sót từ buổi 23/11 được backup trước khi dựng lại: `/root/nginx-lab.bak-2026-11-23`.
+
+## Đối chiếu yêu cầu nộp
+
+| Yêu cầu của đề | Đã có ở |
+| --- | --- |
+| A1 — header `curl -i`, `access.log` (số dòng + từng trường), `ss -ltnp \| grep 8080`, câu hỏi `Server:` | `01-lab-01-mo-cong-thanh/README.md` + 3 ảnh `evidence/` |
+| A2 — 4 lệnh `curl`, dòng log lần thứ tư, bỏ `Host` | `02-lab-02-hai-thanh-mot-cong/README.md` |
+| A3 — bảng dự đoán đã điền + giải thích `/img/deep/logo.jpg` | `03-lab-03-ban-do-quan/README.md` + 2 ảnh `evidence/` |
+| A4 — `path` khác nhau, header nginx thêm, bỏ `proxy_set_header Host` | `04-lab-04-cua-hau/README.md` |
+| A5 — 6 lần round-robin, 6 mã sau khi tắt BE-2, `/app/dashboard` và bỏ `try_files` | `05-lab-05-hai-xuong-spa/README.md` |
+| A6 — bảng 413 / 502 / 504 (mã, câu log, app sống?, directive) | `06-lab-06-ba-con-quai/README.md` + `nhom.md` |
+| A7 — `nginx -t` nguyên văn, phản ứng reload, `sau=`, vì sao vẫn phục vụ | `07-lab-07-reload/README.md` + 2 ảnh `evidence/` |
+| Phiếu kiểm chứng (đủ 7 mục, có "Không kiểm chứng được") | `00-phieu-kiem-chung.md` — khung + ví dụ; **nội dung là phần bạn phải tự điền** |
+| C1–C4 — 4 bài về nhà | `08-bai-ve-nha/01-https-tu-ky`, `02-cache-anh`, `03-chan-theo-ip`, `04-cau-hoi-hoc` |
+| Bản config đầy đủ để người chấm chạy lại | `09-config-tong-hop/nginx.conf` + `nginx-T.txt` (`./nginx.sh show`) |
+| Dọn dẹp cuối buổi | đã chạy — xem mục dưới |
 
 ## Checklist
 
@@ -81,9 +121,26 @@ Mỗi bài có `commands.txt` (đúng lệnh đã chạy, theo thứ tự) và `
 | C3 | 127.0.0.1 → 200, 10.83.90.20 → 403 (`access forbidden by rule`) |
 | C4 | 3 pha: REGEX-IMAGE → PREFIX-CARET-LONGER (thêm `^~`) → REGEX-IMAGE (bỏ `^~`) |
 
-## Dọn dẹp
 
-```bash
-cd ~/nginx-lab && ./nginx.sh stop
-pkill -f 'apps/backends.py'
+## Dọn dẹp (đã chạy)
+
 ```
+$ ./nginx.sh stop
+2026/11/30 05:48:55 [notice] 14535#14535: signal process started
+
+$ pkill -f 'apps/backends.py'
+
+$ pgrep -af 'backends[.]py'
+(không còn backend nào)
+
+$ ss -ltn | grep -E ':8080|:8443'
+(không còn dòng nào — cả 8080 và 8443 đã đóng)
+
+$ ss -ltn | grep ':80 '
+LISTEN 0 511 0.0.0.0:80 0.0.0.0:*
+LISTEN 0 511    [::]:80    [::]:*          <- nginx hệ thống vẫn chạy, không bị đụng
+```
+
+`~/nginx-lab` **vẫn còn** đúng như đề dặn; muốn dựng lại chỉ cần `cd ~/nginx-lab && ./nginx.sh start` (và bật lại backend nếu cần `/api/`, `/farm/`).
+
+Mẹo khi tự chạy: `pkill -f 'apps/backends.py'` gõ trực tiếp trong một một-lệnh SSH sẽ khớp luôn chính shell đang chạy lệnh đó và tự giết session — dùng `pkill -f 'backends[.]py'` (hoặc để lệnh trong file script) cho an toàn.

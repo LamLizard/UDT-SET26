@@ -58,3 +58,5 @@ Cổng 8080 mở đúng, mỗi request sinh đúng 1 dòng access log; header `S
 - `evidence/lab01-01-curl-headers.png` — header `curl -i` trả về
 - `evidence/lab01-02-access-log.png` — `cat logs/access.log` + `wc -l`
 - `evidence/lab01-03-ss-8080.png` — `ss -ltnp | grep 8080`
+
+> Ghi chú: ảnh trong `evidence/` là ảnh chụp màn hình terminal ở **lần chạy lại** cùng cấu hình (thời điểm khác `output.txt`), nên mốc thời gian trong ảnh khác mốc trong transcript; nội dung/kết quả giống nhau.
