@@ -1,0 +1,21 @@
+# --- pha 1: ^~ chi tren /img/, /img/deep/ la tien to thuong, co regex anh ---
+./nginx.sh test
+./nginx.sh reload
+sleep 2
+for p in /img/deep/logo.jpg /img/logo.jpg; do
+  printf '%-22s -> %s\n' "$p" "$(curl -sS http://127.0.0.1:8080$p)"
+done
+# --- pha 2: them ^~ cho /img/deep/ (tien to dai nhat co ^~) ---
+./nginx.sh test
+./nginx.sh reload
+sleep 2
+for p in /img/deep/logo.jpg /img/logo.jpg; do
+  printf '%-22s -> %s\n' "$p" "$(curl -sS http://127.0.0.1:8080$p)"
+done
+# --- pha 3: bo ^~ o /img/ (chi con tien to thuong + regex) ---
+./nginx.sh test
+./nginx.sh reload
+sleep 2
+for p in /img/deep/logo.jpg /img/logo.jpg; do
+  printf '%-22s -> %s\n' "$p" "$(curl -sS http://127.0.0.1:8080$p)"
+done

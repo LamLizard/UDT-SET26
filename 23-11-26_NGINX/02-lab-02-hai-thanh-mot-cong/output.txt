@@ -1,0 +1,53 @@
+$ ./nginx.sh test
+nginx: the configuration file /root/nginx-lab/conf/nginx.conf syntax is ok
+nginx: configuration file /root/nginx-lab/conf/nginx.conf test is successful
+$ ./nginx.sh reload
+2026/11/30 03:38:12 [notice] 11884#11884: signal process started
+$ sleep 1
+$ curl -sS -i -H 'Host: site-a.local' http://127.0.0.1:8080/
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Mon, 30 Nov 2026 03:38:13 GMT
+Content-Type: text/html
+Content-Length: 94
+Last-Modified: Mon, 30 Nov 2026 03:31:18 GMT
+Connection: keep-alive
+ETag: "6b0cee06-5e"
+Accept-Ranges: bytes
+
+<h1>Thành A</h1><p>Đây là site-a.local, phục vụ bởi khối server thứ nhất.</p>
+$ curl -sS -i -H 'Host: site-b.local' http://127.0.0.1:8080/
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Mon, 30 Nov 2026 03:38:13 GMT
+Content-Type: text/html
+Content-Length: 91
+Last-Modified: Mon, 30 Nov 2026 03:31:18 GMT
+Connection: keep-alive
+ETag: "6b0cee06-5b"
+Accept-Ranges: bytes
+
+<h1>Thành B</h1><p>Đây là site-b.local, phục vụ bởi khối server thứ hai.</p>
+$ curl -sS -i -H 'Host: site-a.local' http://127.0.0.1:8080/hello.txt
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Mon, 30 Nov 2026 03:38:13 GMT
+Content-Type: application/octet-stream
+Content-Length: 10
+Last-Modified: Mon, 30 Nov 2026 03:31:18 GMT
+Connection: keep-alive
+ETag: "6b0cee06-a"
+Accept-Ranges: bytes
+
+STATIC-OK
+$ curl -sS -i -H 'Host: khong-ton-tai' http://127.0.0.1:8080/ ; echo "curl exit=$?"
+curl: (52) Empty reply from server
+curl exit=52
+$ tail -5 logs/access.log
+127.0.0.1 - - [30/Nov/2026:03:38:13 +0000] "GET / HTTP/1.1" 200 94 "-" "curl/8.5.0"
+127.0.0.1 - - [30/Nov/2026:03:38:13 +0000] "GET / HTTP/1.1" 200 91 "-" "curl/8.5.0"
+127.0.0.1 - - [30/Nov/2026:03:38:13 +0000] "GET /hello.txt HTTP/1.1" 200 10 "-" "curl/8.5.0"
+127.0.0.1 - - [30/Nov/2026:03:38:13 +0000] "GET / HTTP/1.1" 444 0 "-" "curl/8.5.0"
+$ curl -sS -i http://127.0.0.1:8080/ ; echo "curl exit=$?"
+curl: (52) Empty reply from server
+curl exit=52

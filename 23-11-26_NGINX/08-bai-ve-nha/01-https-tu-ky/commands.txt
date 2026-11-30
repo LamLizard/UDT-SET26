@@ -1,0 +1,10 @@
+mkdir -p conf/tls
+openssl req -x509 -nodes -newkey rsa:2048 -days 365 \
+  -keyout conf/tls/server.key -out conf/tls/server.crt \
+  -subj "/C=VN/ST=HCM/L=HCM/O=UDT/OU=SET2026/CN=127.0.0.1" 2>&1 | tail -2
+./nginx.sh test
+./nginx.sh reload
+sleep 2
+curl -k -i https://127.0.0.1:8443/
+openssl x509 -in conf/tls/server.crt -noout -subject -dates
+openssl s_client -connect 127.0.0.1:8443 -servername 127.0.0.1 < /dev/null 2>&1 | head -20

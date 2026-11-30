@@ -1,0 +1,6 @@
+./nginx.sh test
+./nginx.sh start
+curl -i http://127.0.0.1:8080/
+cat logs/access.log
+wc -l logs/access.log
+ss -ltnp | grep 8080

@@ -1,0 +1,8 @@
+./nginx.sh test
+./nginx.sh reload
+sleep 2
+head -c 4096 /dev/zero | tr '\0' 'A' > /tmp/big.txt
+curl -s -o /dev/null -w '%{http_code}\n' -X POST --data-binary @/tmp/big.txt http://127.0.0.1:8080/upload/x
+curl -s -o /dev/null -w 'code=%{http_code} time=%{time_total}\n' http://127.0.0.1:8080/timeout/
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/broken/
+grep -E 'client intended|upstream timed out|connect\(\) failed' logs/error.log | tail -3

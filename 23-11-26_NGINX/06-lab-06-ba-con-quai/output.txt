@@ -1,0 +1,17 @@
+$ ./nginx.sh test
+nginx: the configuration file /root/nginx-lab/conf/nginx.conf syntax is ok
+nginx: configuration file /root/nginx-lab/conf/nginx.conf test is successful
+$ ./nginx.sh reload
+2026/11/30 03:40:10 [notice] 12907#12907: signal process started
+$ sleep 2
+$ head -c 4096 /dev/zero | tr '\0' 'A' > /tmp/big.txt
+$ curl -s -o /dev/null -w '%{http_code}\n' -X POST --data-binary @/tmp/big.txt http://127.0.0.1:8080/upload/x
+413
+$ curl -s -o /dev/null -w 'code=%{http_code} time=%{time_total}\n' http://127.0.0.1:8080/timeout/
+code=504 time=1.001702
+$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/broken/
+502
+$ grep -E 'client intended|upstream timed out|connect\(\) failed' logs/error.log | tail -3
+2026/11/30 03:40:12 [error] 12908#12908: *64 client intended to send too large body: 4096 bytes, client: 127.0.0.1, server: localhost, request: "POST /upload/x HTTP/1.1", host: "127.0.0.1:8080"
+2026/11/30 03:40:13 [error] 12908#12908: *65 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 127.0.0.1, server: localhost, request: "GET /timeout/ HTTP/1.1", upstream: "http://127.0.0.1:8081/slow", host: "127.0.0.1:8080"
+2026/11/30 03:40:13 [error] 12908#12908: *67 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: localhost, request: "GET /broken/ HTTP/1.1", upstream: "http://127.0.0.1:8099/broken/", host: "127.0.0.1:8080"

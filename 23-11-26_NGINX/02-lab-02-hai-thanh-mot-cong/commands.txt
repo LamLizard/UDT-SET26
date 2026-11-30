@@ -1,0 +1,9 @@
+./nginx.sh test
+./nginx.sh reload
+sleep 1
+curl -sS -i -H 'Host: site-a.local' http://127.0.0.1:8080/
+curl -sS -i -H 'Host: site-b.local' http://127.0.0.1:8080/
+curl -sS -i -H 'Host: site-a.local' http://127.0.0.1:8080/hello.txt
+curl -sS -i -H 'Host: khong-ton-tai' http://127.0.0.1:8080/ ; echo "curl exit=$?"
+tail -5 logs/access.log
+curl -sS -i http://127.0.0.1:8080/ ; echo "curl exit=$?"

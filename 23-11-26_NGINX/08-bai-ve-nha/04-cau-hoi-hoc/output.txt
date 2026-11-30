@@ -1,0 +1,36 @@
+$ # --- pha 1: ^~ chi tren /img/, /img/deep/ la tien to thuong, co regex anh ---
+$ ./nginx.sh test
+nginx: the configuration file /root/nginx-lab/conf/nginx.conf syntax is ok
+nginx: configuration file /root/nginx-lab/conf/nginx.conf test is successful
+$ ./nginx.sh reload
+2026/11/30 03:41:19 [notice] 13427#13427: signal process started
+$ sleep 2
+$ for p in /img/deep/logo.jpg /img/logo.jpg; do
+  printf '%-22s -> %s\n' "$p" "$(curl -sS http://127.0.0.1:8080$p)"
+done
+/img/deep/logo.jpg     -> REGEX-IMAGE
+/img/logo.jpg          -> PREFIX-CARET-TILDE
+$ # --- pha 2: them ^~ cho /img/deep/ (tien to dai nhat co ^~) ---
+$ ./nginx.sh test
+nginx: the configuration file /root/nginx-lab/conf/nginx.conf syntax is ok
+nginx: configuration file /root/nginx-lab/conf/nginx.conf test is successful
+$ ./nginx.sh reload
+2026/11/30 03:41:22 [notice] 13510#13510: signal process started
+$ sleep 2
+$ for p in /img/deep/logo.jpg /img/logo.jpg; do
+  printf '%-22s -> %s\n' "$p" "$(curl -sS http://127.0.0.1:8080$p)"
+done
+/img/deep/logo.jpg     -> PREFIX-CARET-LONGER
+/img/logo.jpg          -> PREFIX-CARET-TILDE
+$ # --- pha 3: bo ^~ o /img/ (chi con tien to thuong + regex) ---
+$ ./nginx.sh test
+nginx: the configuration file /root/nginx-lab/conf/nginx.conf syntax is ok
+nginx: configuration file /root/nginx-lab/conf/nginx.conf test is successful
+$ ./nginx.sh reload
+2026/11/30 03:41:26 [notice] 13593#13593: signal process started
+$ sleep 2
+$ for p in /img/deep/logo.jpg /img/logo.jpg; do
+  printf '%-22s -> %s\n' "$p" "$(curl -sS http://127.0.0.1:8080$p)"
+done
+/img/deep/logo.jpg     -> REGEX-IMAGE
+/img/logo.jpg          -> REGEX-IMAGE

@@ -1,0 +1,22 @@
+$ grep -n -A3 'location /img/' conf/nginx.conf
+86:        location /img/ {
+87-            root html;
+88-            expires 30d;
+89-        }
+$ curl -s -I http://127.0.0.1:8080/img/logo.jpg
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Mon, 30 Nov 2026 03:41:16 GMT
+Content-Type: image/jpeg
+Content-Length: 185
+Last-Modified: Mon, 30 Nov 2026 03:40:30 GMT
+Connection: keep-alive
+ETag: "6b0cf02e-b9"
+Expires: Wed, 30 Dec 2026 03:41:16 GMT
+Cache-Control: max-age=2592000
+Accept-Ranges: bytes
+
+$ curl -s -D - -o /dev/null http://127.0.0.1:8080/img/logo.jpg | grep -Ei 'cache-control|expires|content-type'
+Content-Type: image/jpeg
+Expires: Wed, 30 Dec 2026 03:41:16 GMT
+Cache-Control: max-age=2592000

@@ -1,0 +1,14 @@
+$ grep -n -A4 'location /private/' conf/nginx.conf
+92:        location /private/ {
+93-            allow 127.0.0.1;
+94-            deny  all;
+95-            root html;
+96-        }
+$ curl -s -o /dev/null -w 'tu 127.0.0.1   -> %{http_code}\n' http://127.0.0.1:8080/private/secret.txt
+tu 127.0.0.1   -> 200
+$ curl -s -o /dev/null -w 'tu 10.83.90.20 -> %{http_code}\n' http://10.83.90.20:8080/private/secret.txt
+tu 10.83.90.20 -> 403
+$ curl -s http://127.0.0.1:8080/private/secret.txt
+NOI BO: chi 127.0.0.1 doc duoc file nay
+$ grep 'access forbidden by rule' logs/error.log | tail -1
+2026/11/30 03:41:17 [error] 13213#13213: *84 access forbidden by rule, client: 10.83.90.20, server: localhost, request: "GET /private/secret.txt HTTP/1.1", host: "10.83.90.20:8080"

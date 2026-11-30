@@ -1,0 +1,44 @@
+$ nohup python3 apps/backends.py BE-2 8082 >/dev/null 2>&1 &
+$ sleep 1
+$ ./nginx.sh test
+nginx: the configuration file /root/nginx-lab/conf/nginx.conf syntax is ok
+nginx: configuration file /root/nginx-lab/conf/nginx.conf test is successful
+$ ./nginx.sh reload
+2026/11/30 03:39:03 [notice] 12409#12409: signal process started
+$ sleep 1
+$ for i in 1 2 3 4 5 6; do
+  curl -s http://127.0.0.1:8080/farm/whoami | grep '"backend"'
+done
+  "backend": "BE-1",
+  "backend": "BE-2",
+  "backend": "BE-1",
+  "backend": "BE-2",
+  "backend": "BE-1",
+  "backend": "BE-2",
+$ curl -s -i http://127.0.0.1:8080/app/dashboard | head -6
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Mon, 30 Nov 2026 03:39:04 GMT
+Content-Type: text/html
+Content-Length: 107
+Last-Modified: Mon, 30 Nov 2026 03:31:18 GMT
+$ pkill -f 'backends.py BE-2'
+$ sleep 1
+$ for i in 1 2 3 4 5 6; do
+  curl -s -o /dev/null -w '%{http_code} ' http://127.0.0.1:8080/farm/whoami
+done; echo
+200 200 200 200 200 200 
+$ # --- part 2: da bo try_files trong location /app/ ---
+$ ./nginx.sh test
+nginx: the configuration file /root/nginx-lab/conf/nginx.conf syntax is ok
+nginx: configuration file /root/nginx-lab/conf/nginx.conf test is successful
+$ ./nginx.sh reload
+2026/11/30 03:39:53 [notice] 12802#12802: signal process started
+$ sleep 2
+$ curl -s -i http://127.0.0.1:8080/app/dashboard | head -6
+HTTP/1.1 404 Not Found
+Server: nginx/1.24.0 (Ubuntu)
+Date: Mon, 30 Nov 2026 03:39:55 GMT
+Content-Type: text/html
+Content-Length: 162
+Connection: keep-alive

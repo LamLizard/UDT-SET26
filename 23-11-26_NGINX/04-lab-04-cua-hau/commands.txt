@@ -1,0 +1,12 @@
+nohup python3 apps/backends.py BE-1 8081 >/dev/null 2>&1 &
+sleep 2
+./nginx.sh test
+./nginx.sh reload
+sleep 2
+curl -s http://127.0.0.1:8080/api/whoami
+curl -s http://127.0.0.1:8080/raw/whoami
+# --- part 2: da xoa dong proxy_set_header Host $host trong location /api/ ---
+./nginx.sh test
+./nginx.sh reload
+sleep 2
+curl -s http://127.0.0.1:8080/api/whoami

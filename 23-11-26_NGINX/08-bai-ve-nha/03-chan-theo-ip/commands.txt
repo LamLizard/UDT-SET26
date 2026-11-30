@@ -1,0 +1,5 @@
+grep -n -A4 'location /private/' conf/nginx.conf
+curl -s -o /dev/null -w 'tu 127.0.0.1   -> %{http_code}\n' http://127.0.0.1:8080/private/secret.txt
+curl -s -o /dev/null -w 'tu 10.83.90.20 -> %{http_code}\n' http://10.83.90.20:8080/private/secret.txt
+curl -s http://127.0.0.1:8080/private/secret.txt
+grep 'access forbidden by rule' logs/error.log | tail -1

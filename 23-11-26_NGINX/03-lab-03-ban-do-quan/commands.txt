@@ -1,0 +1,6 @@
+./nginx.sh test
+./nginx.sh reload
+sleep 1
+for p in /exact /exact/x /img/logo.jpg /img/deep/logo.jpg /logo.jpg /khac; do
+  printf '%-22s -> %s\n' "$p" "$(curl -sS http://127.0.0.1:8080$p)"
+done

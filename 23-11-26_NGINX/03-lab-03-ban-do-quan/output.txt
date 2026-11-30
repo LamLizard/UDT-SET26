@@ -1,0 +1,15 @@
+$ ./nginx.sh test
+nginx: the configuration file /root/nginx-lab/conf/nginx.conf syntax is ok
+nginx: configuration file /root/nginx-lab/conf/nginx.conf test is successful
+$ ./nginx.sh reload
+2026/11/30 03:38:41 [notice] 12106#12106: signal process started
+$ sleep 1
+$ for p in /exact /exact/x /img/logo.jpg /img/deep/logo.jpg /logo.jpg /khac; do
+  printf '%-22s -> %s\n' "$p" "$(curl -sS http://127.0.0.1:8080$p)"
+done
+/exact                 -> EXACT
+/exact/x               -> PREFIX-ROOT
+/img/logo.jpg          -> PREFIX-CARET-TILDE
+/img/deep/logo.jpg     -> REGEX-IMAGE
+/logo.jpg              -> REGEX-IMAGE
+/khac                  -> PREFIX-ROOT

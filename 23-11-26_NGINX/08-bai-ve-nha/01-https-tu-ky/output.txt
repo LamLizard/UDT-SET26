@@ -1,0 +1,51 @@
+$ mkdir -p conf/tls
+$ openssl req -x509 -nodes -newkey rsa:2048 -days 365 \
+  -keyout conf/tls/server.key -out conf/tls/server.crt \
+  -subj "/C=VN/ST=HCM/L=HCM/O=UDT/OU=SET2026/CN=127.0.0.1" 2>&1 | tail -2
+................+.+.....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+....+...+.....+.......+...............+...........+.........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.............+...+........+..........+........+....+..+.+.....+....+........+................+..+...+....+..+...+......+......+....+..+...+.+........+......+.+...+...+............+..+....+..+....+.......................+.+..+...+....+..+.+...+.................+..........+.....+....+...+...+.....+...............+.......+.....+...+............+.............+..+.......+......+..+.............+.....+....+......+...............+..+.+..............+.+.....+.........+...+.............+......+...........+.........+.........+.+...........+...+.........+...+....+...+..+...+.+............+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-----
+$ ./nginx.sh test
+nginx: the configuration file /root/nginx-lab/conf/nginx.conf syntax is ok
+nginx: configuration file /root/nginx-lab/conf/nginx.conf test is successful
+$ ./nginx.sh reload
+2026/11/30 03:41:00 [notice] 13212#13212: signal process started
+$ sleep 2
+$ curl -k -i https://127.0.0.1:8443/
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100    23  100    23    0     0   2871      0 --:--:-- --:--:-- --:--:--  3285
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Mon, 30 Nov 2026 03:41:02 GMT
+Content-Type: application/octet-stream
+Content-Length: 23
+Connection: keep-alive
+
+HTTPS OK - self-signed
+$ openssl x509 -in conf/tls/server.crt -noout -subject -dates
+subject=C = VN, ST = HCM, L = HCM, O = UDT, OU = SET2026, CN = 127.0.0.1
+notBefore=Nov 30 03:41:00 2026 GMT
+notAfter=Nov 30 03:41:00 2027 GMT
+$ openssl s_client -connect 127.0.0.1:8443 -servername 127.0.0.1 < /dev/null 2>&1 | head -20
+depth=0 C = VN, ST = HCM, L = HCM, O = UDT, OU = SET2026, CN = 127.0.0.1
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 C = VN, ST = HCM, L = HCM, O = UDT, OU = SET2026, CN = 127.0.0.1
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:C = VN, ST = HCM, L = HCM, O = UDT, OU = SET2026, CN = 127.0.0.1
+   i:C = VN, ST = HCM, L = HCM, O = UDT, OU = SET2026, CN = 127.0.0.1
+   a:PKEY: rsaEncryption, 2048 (bit); sigalg: RSA-SHA256
+   v:NotBefore: Nov 30 03:41:00 2026 GMT; NotAfter: Nov 30 03:41:00 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIDmzCCAoOgAwIBAgIUFQ5gE2GkvWXb49rTKxy5dDpuMUwwDQYJKoZIhvcNAQEL
+BQAwXTELMAkGA1UEBhMCVk4xDDAKBgNVBAgMA0hDTTEMMAoGA1UEBwwDSENNMQww
+CgYDVQQKDANVRFQxEDAOBgNVBAsMB1NFVDIwMjYxEjAQBgNVBAMMCTEyNy4wLjAu
+MTAeFw0yNjExMzAwMzQxMDBaFw0yNzExMzAwMzQxMDBaMF0xCzAJBgNVBAYTAlZO
+MQwwCgYDVQQIDANIQ00xDDAKBgNVBAcMA0hDTTEMMAoGA1UECgwDVURUMRAwDgYD

@@ -1,0 +1,44 @@
+$ nohup python3 apps/backends.py BE-1 8081 >/dev/null 2>&1 &
+$ sleep 2
+$ ./nginx.sh test
+nginx: the configuration file /root/nginx-lab/conf/nginx.conf syntax is ok
+nginx: configuration file /root/nginx-lab/conf/nginx.conf test is successful
+$ ./nginx.sh reload
+2026/11/30 03:39:46 [notice] 12633#12633: signal process started
+$ sleep 2
+$ curl -s http://127.0.0.1:8080/api/whoami
+{
+  "backend": "BE-1",
+  "path": "/whoami",
+  "headers": {
+    "Host": "127.0.0.1",
+    "X-Real-IP": "127.0.0.1",
+    "X-Forwarded-For": "127.0.0.1",
+    "X-Forwarded-Proto": "http",
+    "Connection": "close",
+    "User-Agent": "curl/8.5.0",
+    "Accept": "*/*"
+  }
+}$ curl -s http://127.0.0.1:8080/raw/whoami
+BE-1 đang phục vụ đường dẫn /raw/whoami
+$ # --- part 2: da xoa dong proxy_set_header Host $host trong location /api/ ---
+$ ./nginx.sh test
+nginx: the configuration file /root/nginx-lab/conf/nginx.conf syntax is ok
+nginx: configuration file /root/nginx-lab/conf/nginx.conf test is successful
+$ ./nginx.sh reload
+2026/11/30 03:39:49 [notice] 12719#12719: signal process started
+$ sleep 2
+$ curl -s http://127.0.0.1:8080/api/whoami
+{
+  "backend": "BE-1",
+  "path": "/whoami",
+  "headers": {
+    "X-Real-IP": "127.0.0.1",
+    "X-Forwarded-For": "127.0.0.1",
+    "X-Forwarded-Proto": "http",
+    "Host": "127.0.0.1:8081",
+    "Connection": "close",
+    "User-Agent": "curl/8.5.0",
+    "Accept": "*/*"
+  }
+}

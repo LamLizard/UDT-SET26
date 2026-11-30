@@ -1,0 +1,17 @@
+$ curl -s -o /dev/null -w 'truoc=%{http_code}\n' http://127.0.0.1:8080/
+truoc=200
+$ cp conf/nginx.conf /tmp/good.conf
+$ printf '\nserver_name_khong_hop_le localhost;\n' >> conf/nginx.conf
+$ ./nginx.sh test
+2026/11/30 03:40:58 [emerg] 13138#13138: unknown directive "server_name_khong_hop_le" in /root/nginx-lab/conf/nginx.conf:114
+nginx: configuration file /root/nginx-lab/conf/nginx.conf test failed
+$ ./nginx.sh reload
+2026/11/30 03:40:59 [emerg] 13142#13142: unknown directive "server_name_khong_hop_le" in /root/nginx-lab/conf/nginx.conf:114
+$ curl -s -o /dev/null -w 'sau=%{http_code}\n' http://127.0.0.1:8080/
+sau=200
+$ cp /tmp/good.conf conf/nginx.conf
+$ ./nginx.sh test
+nginx: the configuration file /root/nginx-lab/conf/nginx.conf syntax is ok
+nginx: configuration file /root/nginx-lab/conf/nginx.conf test is successful
+$ ./nginx.sh reload
+2026/11/30 03:40:59 [notice] 13154#13154: signal process started

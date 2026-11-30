@@ -1,0 +1,9 @@
+curl -s -o /dev/null -w 'truoc=%{http_code}\n' http://127.0.0.1:8080/
+cp conf/nginx.conf /tmp/good.conf
+printf '\nserver_name_khong_hop_le localhost;\n' >> conf/nginx.conf
+./nginx.sh test
+./nginx.sh reload
+curl -s -o /dev/null -w 'sau=%{http_code}\n' http://127.0.0.1:8080/
+cp /tmp/good.conf conf/nginx.conf
+./nginx.sh test
+./nginx.sh reload

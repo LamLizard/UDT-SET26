@@ -1,0 +1,3 @@
+grep -n -A3 'location /img/' conf/nginx.conf
+curl -s -I http://127.0.0.1:8080/img/logo.jpg
+curl -s -D - -o /dev/null http://127.0.0.1:8080/img/logo.jpg | grep -Ei 'cache-control|expires|content-type'
