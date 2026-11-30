@@ -31,3 +31,8 @@ Hệ quả thực tế: file conf sai + reload = "không có chuyện gì xảy 
 ## Kết luận
 
 `nginx -t` là bước rẻ nhất trong toàn bộ quy trình vận hành: nó biến một sự cố "web chết" thành một dòng log đỏ. Reload chỉ là "nạp lại nếu parse được" — không bao giờ là "áp đặt bằng mọi giá".
+
+## Ảnh bằng chứng
+
+- `evidence/lab07-01-nginx-t.png` — dòng rác trong conf + `./nginx.sh test` báo lỗi
+- `evidence/lab07-02-reload.png` — `reload` bị từ chối và `sau=200`

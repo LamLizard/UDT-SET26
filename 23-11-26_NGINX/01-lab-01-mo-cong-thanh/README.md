@@ -52,3 +52,9 @@ LISTEN 0 511 0.0.0.0:8080 0.0.0.0:* users:(("nginx",pid=11692,fd=5),("nginx",pid
 ## Kết luận
 
 Cổng 8080 mở đúng, mỗi request sinh đúng 1 dòng access log; header `Server` là "bản đồ phiên bản" miễn phí cho cả người quản trị và kẻ tấn công — nên tắt khi lên production.
+
+## Ảnh bằng chứng
+
+- `evidence/lab01-01-curl-headers.png` — header `curl -i` trả về
+- `evidence/lab01-02-access-log.png` — `cat logs/access.log` + `wc -l`
+- `evidence/lab01-03-ss-8080.png` — `ss -ltnp | grep 8080`

@@ -27,3 +27,8 @@ Chứng minh bằng phép thử ở bài về nhà 4 (`08-bai-ve-nha/04-cau-hoi-
 ## Kết luận
 
 Thứ tự thật của nginx: `=` → tiền tố dài nhất (nếu có `^~` thì dừng, không xét regex) → regex theo thứ tự trong file → tiền tố thường dài nhất → `/`. Hiểu sai chỗ "tiền tố dài nhất" là hiểu sai toàn bộ bài này.
+
+## Ảnh bằng chứng
+
+- `evidence/lab03-01-bang-du-doan.png` — bảng dự đoán đã điền + kết quả thật
+- `evidence/lab03-02-ket-qua-curl.png` — vòng lặp `curl` trên 6 đường dẫn
