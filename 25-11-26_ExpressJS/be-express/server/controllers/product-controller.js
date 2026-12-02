@@ -1,4 +1,5 @@
 const productRepository = require('../repositories/product-repository');
+const fs = require('fs');
 
 function bodyError(body) {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) return 'Body phải là một object';
@@ -109,4 +110,19 @@ async function remove(req, res) {
   res.status(204).end();
 }
 
-module.exports = { list, count, getById, create, update, changeStock, remove };
+async function uploadImage(req, res) {
+  if (!req.file) {
+    res.status(400).json({ message: 'Thiếu file ảnh ở field image' });
+    return;
+  }
+  const product = await productRepository.setImageUrl(req.params.id, `/uploads/${req.file.filename}`);
+  if (!product) {
+    // Multer đã lưu file trước khi controller biết product có tồn tại hay không.
+    await fs.promises.unlink(req.file.path);
+    res.status(404).json({ message: 'Không có product này' });
+    return;
+  }
+  res.json(product);
+}
+
+module.exports = { list, count, getById, create, update, changeStock, remove, uploadImage };

@@ -50,4 +50,10 @@ async function remove(id) {
   return result.matchedCount === 1;
 }
 
-module.exports = { findAll, count, findById, create, update, changeStock, remove };
+async function setImageUrl(id, imageUrl) {
+  const result = await products().updateOne({ _id: toObjectId(id), ...ACTIVE }, { $set: { imageUrl } });
+  if (result.matchedCount === 0) return null;
+  return findById(id);
+}
+
+module.exports = { findAll, count, findById, create, update, changeStock, remove, setImageUrl };
