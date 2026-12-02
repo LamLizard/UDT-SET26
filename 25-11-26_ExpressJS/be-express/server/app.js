@@ -8,11 +8,11 @@ const reportRoutes = require('./routes/report-routes');
 const app = express();
 
 app.use(logRequest);
+app.use(express.json());
 
 app.use('/products', productRoutes);
 app.use('/orders', orderRoutes);
 app.use('/reports', reportRoutes);
-app.use(express.json());
 
 app.use(notFound);
 app.use(errorHandler);
